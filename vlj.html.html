@@ -549,7 +549,7 @@ function sharePdf() {
   number();
   const name = fileName(), blob = makePdf(name), file = new File([blob], name + '.pdf', {type:'application/pdf'});
   const download = () => { saveFile(file); $('#info').textContent = `Saved ${file.name}. Open the WhatsApp chat and attach it as a document.`; };
-  if (navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file], title:name, text:message()}).catch(e => { if (e.name !== 'AbortError') download(); });
+  if (navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file]}).catch(e => { if (e.name !== 'AbortError') download(); });
   else download();
 }
 
